@@ -83,7 +83,7 @@ def main():
         sys.exit("Publish failed: " + fin.text)
 
     print("Reel published:", fin.text)
-    item["posted_at"] = datetime.datetime.utcnow().isoformat(timespec="seconds") + "Z"
+    item["posted_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     item["video_id"] = video_id
     save(items)
 
